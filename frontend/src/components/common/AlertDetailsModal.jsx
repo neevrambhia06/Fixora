@@ -13,17 +13,11 @@ import {
 } from 'lucide-react';
 
 export function AlertDetailsModal({ alert, onClose }) {
+  // Local state for interactive safety checklist (unchecked items are simply absent)
+  const [checkedItems, setCheckedItems] = useState({});
+
   if (!alert) return null;
-
-  // Local state for interactive safety checklist
-  const initialChecked = {};
-  if (Array.isArray(alert.safetyChecklist)) {
-    alert.safetyChecklist.forEach((_, idx) => {
-      initialChecked[idx] = false;
-    });
-  }
-  const [checkedItems, setCheckedItems] = useState(initialChecked);
-
+  
   const toggleCheck = (idx) => {
     setCheckedItems((prev) => ({ ...prev, [idx]: !prev[idx] }));
   };
